@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قرطاس | Qirtas — أدوات مدرسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--ink2:#5b6270;--bg:#fff;--card:#fff;--line:#e5e7eb;--soft:#f3f4f6;--accent:#f97316;--accent-d:#c2410c;--accent-soft:#fff3e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.7}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:8px;margin-inline-end:auto}
+.logo i{width:26px;height:26px;background:linear-gradient(135deg,#fb923c,#ea580c);border-radius:8px;display:inline-block;animation:spin 6s ease-in-out infinite}
+.logo small{font-weight:600;color:var(--ink2);font-size:.9rem}
+.btn{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:4px 16px;font-weight:600}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#111}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.hero{max-width:1100px;margin:auto;padding:56px 16px 24px}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;margin:0 0 12px;font-weight:800;max-width:16ch}
+.hero p{color:var(--ink2);max-width:46ch;margin:0 0 20px}
+.perks{max-width:1100px;margin:auto;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap}
+.perks span{background:var(--accent-soft);border:1px solid #fed7aa;border-radius:8px;padding:2px 14px;font-size:.9rem;color:#9a3412;font-weight:600}
+.tools{max-width:1100px;margin:auto;padding:28px 16px 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1 1 200px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:2px 14px}
+.chip{transition:background .25s,transform .2s}.chip:hover{transform:translateY(-2px);border-color:var(--accent)}.chip[aria-pressed=true]{background:var(--accent);color:#111;border-color:var(--accent);font-weight:600}
+.grid{max-width:1100px;margin:auto;padding:12px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;animation:up .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+.pic{position:relative;aspect-ratio:1/1;background:var(--soft);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.pic b{font-size:4rem;font-weight:800;color:#fdba74;transition:transform .4s,color .4s}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card h3{margin:4px 0 0;font-size:1.05rem}
+.card .cat{color:var(--ink2);font-size:.85rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.price{font-weight:800;color:var(--accent-d)}
+.add{padding:2px 14px;font-size:.9rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:32px}
+aside{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(380px,100%);background:#fff;border-inline-start:1px solid var(--line);z-index:9;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.9,.3,1.08);box-shadow:0 0 30px rgba(0,0,0,.08)}
+[dir=rtl] aside{transform:translateX(-105%)}
+aside.open{transform:none!important}
+aside h2{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.items{flex:1;overflow:auto}
+.line{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.line b{flex:1;font-weight:600}
+.th{width:44px;height:44px;flex:none;border-radius:6px;overflow:hidden;position:relative;background:var(--soft);display:grid;place-items:center;font-weight:800;color:#9aa1ae}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;padding:12px 0}
+.msg{color:var(--accent-d);font-weight:600;min-height:1.7em}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px 16px;color:var(--ink2);font-size:.9rem}
+.btn{position:relative;overflow:hidden;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:active{transform:scale(.94)}
+.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.btn.bump{animation:bump .5s}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.blob{position:absolute;z-index:-1;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffb26b,#f97316 60%,transparent 70%);opacity:.35;filter:blur(30px);top:-120px;inset-inline-end:-80px;animation:float 9s ease-in-out infinite}
+.blob.b2{width:260px;height:260px;top:auto;bottom:-120px;inset-inline-end:auto;inset-inline-start:10%;background:radial-gradient(circle,#fdba74,transparent 70%);animation-duration:12s;animation-delay:-4s}
+.hero h1{background:linear-gradient(100deg,#111 35%,#ea580c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero div>*{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1{animation-delay:.1s}.hero p{animation-delay:.25s}.hero a{animation-delay:.4s}
+.ribbon{direction:ltr;overflow:hidden;background:var(--accent);color:#111;margin-top:28px;white-space:nowrap;font-weight:800}
+.ribbon div{display:inline-block;padding:8px 0;animation:marq 28s linear infinite}
+.card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 18px 40px -12px rgba(249,115,22,.45)}
+.pic::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .7s}
+.card:hover .pic::after{left:130%}
+.card:hover .pic b{color:var(--accent);transform:scale(1.15) rotate(-4deg)}
+.pic img{transition:transform .6s}.card:hover .pic img{transform:scale(1.08)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes bump{40%{transform:scale(1.15)}}
+@keyframes shine{60%,100%{left:130%}}
+@keyframes float{50%{transform:translate(-30px,30px) scale(1.12)}}
+@keyframes spin{50%{transform:rotate(180deg) scale(1.1)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo">قرطاس <small>Qirtas</small></div>
+  <button class="btn" id="lang" aria-label="Language">English</button>
+  <button class="btn main" id="cartBtn"><span data-t="cart">السلة</span> (<span id="count">0</span>)</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="blob" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+  <div>
+    <h1 data-t="h1">كل ما تحتاجه لعام دراسي أجمل</h1>
+    <p data-t="sub">دفاتر وأقلام وحقائب بجودة عالية وأسعار مناسبة، نوصلها إلى باب بيتك.</p>
+    <a href="#shop"><button class="btn main" data-t="shop">تسوّق الآن</button></a>
+  </div>
+</section>
+<div class="perks"><span data-t="p1">توصيل لجميع الولايات</span><span data-t="p2">الدفع عند الاستلام</span><span data-t="p3">إرجاع خلال 7 أيام</span></div>
+
+<div class="ribbon" aria-hidden="true"><div><span>قرطاس ✦ Qirtas ✦ أقلام ✦ Pens ✦ دفاتر ✦ Notebooks ✦ حقائب ✦ Bags ✦ قرطاس ✦ Qirtas ✦ أقلام ✦ Pens ✦ دفاتر ✦ Notebooks ✦ حقائب ✦ Bags ✦ </span><span>قرطاس ✦ Qirtas ✦ أقلام ✦ Pens ✦ دفاتر ✦ Notebooks ✦ حقائب ✦ Bags ✦ قرطاس ✦ Qirtas ✦ أقلام ✦ Pens ✦ دفاتر ✦ Notebooks ✦ حقائب ✦ Bags ✦ </span></div></div>
+<div class="tools" id="shop">
+  <input id="q" type="search" data-p="search" placeholder="ابحث عن منتج…" aria-label="search">
+  <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<footer data-t="foot">© 2026 قرطاس — جميع الحقوق محفوظة</footer>
+
+<aside id="drawer" aria-label="cart">
+  <h2><span data-t="cart">السلة</span><button class="btn" id="close" aria-label="close">✕</button></h2>
+  <div class="items" id="items"></div>
+  <div class="total"><span data-t="total">المجموع</span><span id="total"></span></div>
+  <div class="msg" id="msg" role="status"></div>
+  <button class="btn main" id="order" data-t="order">إتمام الطلب</button>
+</aside>
+
+<script>
+var T={ar:{cart:"السلة",h1:"كل ما تحتاجه لعام دراسي أجمل",sub:"دفاتر وأقلام وحقائب بجودة عالية وأسعار مناسبة، نوصلها إلى باب بيتك.",shop:"تسوّق الآن",p1:"توصيل لجميع الولايات",p2:"الدفع عند الاستلام",p3:"إرجاع خلال 7 أيام",foot:"© 2026 قرطاس — جميع الحقوق محفوظة",total:"المجموع",order:"إتمام الطلب",all:"الكل",add:"أضف",empty:"لا توجد منتجات مطابقة.",cartEmpty:"السلة فارغة.",done:"تم استلام طلبك، شكرًا لك!",search:"ابحث عن منتج…",cur:"د.ج",other:"English"},
+en:{cart:"Cart",h1:"Everything for a brighter school year",sub:"Quality notebooks, pens and bags at fair prices, delivered to your door.",shop:"Shop now",p1:"Delivery nationwide",p2:"Cash on delivery",p3:"7-day returns",foot:"© 2026 Qirtas — All rights reserved",total:"Total",order:"Place order",all:"All",add:"Add",empty:"No matching products.",cartEmpty:"Your cart is empty.",done:"Order received, thank you!",search:"Search products…",cur:"DZD",other:"العربية"}};
+var CATS={w:{ar:"كتابة",en:"Writing"},p:{ar:"دفاتر وورق",en:"Paper"},b:{ar:"حقائب",en:"Bags"},a:{ar:"فنون وهندسة",en:"Art & Geometry"}};
+var P=[
+{id:1,e:"✏️",c:"w",ar:"أقلام رصاص HB (12)",en:"HB Pencils (12)",pr:250},
+{id:2,e:"🖊️",c:"w",ar:"أقلام حبر جاف (10)",en:"Ballpoint Pens (10)",pr:300},
+{id:3,e:"🖍️",c:"a",ar:"ألوان شمعية (24)",en:"Wax Crayons (24)",pr:450},
+{id:4,e:"📓",c:"p",ar:"دفتر 96 ورقة",en:"Notebook, 96 pages",pr:120},
+{id:5,e:"📒",c:"p",ar:"دفتر ملاحظات A5",en:"A5 Notepad",pr:220},
+{id:6,e:"🎒",c:"b",ar:"حقيبة ظهر مدرسية",en:"School Backpack",pr:3200},
+{id:7,e:"📏",c:"a",ar:"مسطرة 30 سم",en:"30 cm Ruler",pr:90},
+{id:8,e:"📐",c:"a",ar:"طقم هندسة",en:"Geometry Set",pr:600},
+{id:9,e:"✂️",c:"a",ar:"مقص آمن للأطفال",en:"Safety Scissors",pr:180},
+{id:10,e:"🖌️",c:"a",ar:"ألوان مائية (12)",en:"Watercolors (12)",pr:700},
+{id:11,e:"📎",c:"p",ar:"مشابك ورق (100)",en:"Paper Clips (100)",pr:80},
+{id:12,e:"🧮",c:"p",ar:"آلة حاسبة علمية",en:"Scientific Calculator",pr:2400}];
+function img(p){return '<img src="images/'+p.id+'.jpg" alt="'+p[lang]+'" onerror="this.remove()">'}
+var lang="ar",cat="all",cart={};
+try{var s=JSON.parse(localStorage.getItem("qirtas")||"{}");if(s.cart)cart=s.cart;if(s.lang)lang=s.lang}catch(e){}
+var $=function(i){return document.getElementById(i)};
+function save(){try{localStorage.setItem("qirtas",JSON.stringify({cart:cart,lang:lang}))}catch(e){}}
+function money(n){return lang==="ar"?n.toLocaleString("ar-DZ")+" "+T.ar.cur:n.toLocaleString("en-US")+" "+T.en.cur}
+function render(){
+  var t=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=t[el.dataset.t]});
+  $("q").placeholder=t.search;$("lang").textContent=t.other;
+  var ch='<button class="chip" aria-pressed="'+(cat==="all")+'" data-c="all">'+t.all+'</button>';
+  for(var k in CATS)ch+='<button class="chip" aria-pressed="'+(cat===k)+'" data-c="'+k+'">'+CATS[k][lang]+'</button>';
+  $("chips").innerHTML=ch;
+  var q=$("q").value.trim().toLowerCase();
+  var list=P.filter(function(p){return(cat==="all"||p.c===cat)&&(p.ar+p.en).toLowerCase().indexOf(q)>-1});
+  $("grid").innerHTML=list.length?list.map(function(p,i){return '<article class="card" style="--i:'+i+'"><div class="pic"><b>'+p.id+'</b>'+img(p)+'</div><h3>'+p[lang]+'</h3><span class="cat">'+CATS[p.c][lang]+'</span><div class="row"><span class="price">'+money(p.pr)+'</span><button class="btn add" data-a="'+p.id+'">+ '+t.add+'</button></div></article>'}).join(""):'<div class="empty">'+t.empty+'</div>';
+  drawCart();
+}
+function drawCart(){
+  var ids=Object.keys(cart),sum=0,n=0;
+  $("items").innerHTML=ids.length?ids.map(function(id){var p=P.filter(function(x){return x.id==id})[0],q=cart[id];sum+=p.pr*q;n+=q;
+    return '<div class="line"><span class="th">'+p.id+img(p)+'</span><b>'+p[lang]+'</b><span class="qty"><button data-m="'+id+'" aria-label="-">−</button> '+q+' <button data-p="'+id+'" aria-label="+">+</button></span></div>'}).join(""):'<p>'+T[lang].cartEmpty+'</p>';
+  $("total").textContent=money(sum);var c=$("count");if(c.textContent!==String(n)){c.parentNode.classList.remove("bump");void c.offsetWidth;c.parentNode.classList.add("bump")}c.textContent=n;save();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c){cat=b.dataset.c;render()}
+  if(b.dataset.a||b.dataset.p){var id=b.dataset.a||b.dataset.p;cart[id]=(cart[id]||0)+1;$("msg").textContent="";drawCart()}
+  if(b.dataset.m){var i=b.dataset.m;cart[i]--;if(cart[i]<1)delete cart[i];drawCart()}
+});
+$("q").addEventListener("input",render);
+$("lang").onclick=function(){lang=lang==="ar"?"en":"ar";save();render()};
+$("cartBtn").onclick=function(){$("drawer").classList.add("open")};
+$("close").onclick=function(){$("drawer").classList.remove("open")};
+$("order").onclick=function(){if(!Object.keys(cart).length){$("msg").textContent=T[lang].cartEmpty;return}cart={};drawCart();$("msg").textContent=T[lang].done};
+render();
+</script>
+</body>
+</html>
